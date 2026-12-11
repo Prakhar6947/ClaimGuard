@@ -11,9 +11,9 @@ All data is synthetic.
 
 | Role | Email | Password | What to test |
 | :--- | :--- | :--- | :--- |
-| Insurance Desk Executive (`DESK_EXEC`) | `demo.exec@example.invalid` or `exec@companya-hospital.in` | `ClaimGuard@2026` | Browse claims, create an admission, upload documents, drag documents into slots, confirm or edit AI fields, reply to TPA queries, export the merged PDF packet |
-| Insurance Desk Head (`DESK_HEAD`) | `demo.head@example.invalid` or `head@companya-hospital.in` | `ClaimGuard@2026` | Edit checklist rules, waive a slot with a reason, view analytics and the audit log |
-| Treating Doctor (`DOCTOR`) | `demo.doctor@example.invalid` or `doctor@companya-hospital.in` | `ClaimGuard@2026` | Open the mobile sign-off screen for queries on CLM-3381 and CLM-3385 |
+| Insurance Desk Executive (`DESK_EXEC`) | `exec@companya-hospital.in` | `ClaimGuard@2026` | Browse claims, admit a patient, upload documents, drag documents into slots, confirm or edit AI fields, reply to TPA queries, export the merged PDF packet |
+| Insurance Desk Head (`DESK_HEAD`) | `head@companya-hospital.in` | `ClaimGuard@2026` | Edit checklist rules, waive a slot with a reason, view analytics and the audit log |
+| Treating Doctor (`DOCTOR`) | `doctor@companya-hospital.in` | `ClaimGuard@2026` | Open the mobile sign-off screen for queries on CLM-3381 and CLM-3385 |
 
 ### Reviewer Demo Toolkit
 
@@ -29,13 +29,12 @@ Open the floating **Reviewer Demo Toolkit** (bottom right) or press `Ctrl+K` / `
 
 ### Suggested 5-minute walkthrough
 
-1. Sign in as Executive and create a synthetic admission using **New Admission**.
-2. Open CLM-3381, try to move it to *Preauth Sent* and see the 422 gap list.
-3. Inject the ultrasound PDF, confirm the extracted fields, and submit again.
-4. Upload the blurry scan, see it quarantined, drag it to a slot.
-5. Compile the PDF packet.
-6. Sign in as Head, waive a slot (reason required), and check the audit log.
-7. Fire the TPA query webhook, then open the doctor mobile view.
+1. Sign in as Executive, open CLM-3381, try to move it to *Preauth Sent* and see the 422 gap list.
+2. Inject the ultrasound PDF, confirm the extracted fields, and submit again.
+3. Upload the blurry scan, see it quarantined, drag it to a slot.
+4. Compile the PDF packet.
+5. Sign in as Head, waive a slot (reason required), and check the audit log.
+6. Fire the TPA query webhook, then open the doctor mobile view.
 
 ---
 
@@ -62,13 +61,6 @@ python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env
-
-# Export values from .env for this terminal (optional for SQLite defaults;
-# required when using a custom DATABASE_URL, JWT_SECRET_KEY, or Gemini key).
-set -a
-source .env
-set +a
-
 python -m app.seed               # creates sample claims, rules, users and PDFs
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
@@ -144,4 +136,4 @@ The architecture is deployable as-is. A suggested layout (untested, so treated a
 | `NEXT_PUBLIC_API_BASE_URL` | Yes | Base URL of the backend |
 | `NEXT_PUBLIC_ENABLE_DEMO_TOOLKIT` | Optional | Shows the Reviewer Demo Toolkit |
 
-The demo passwords and Docker Compose credentials are for local synthetic accounts only. Do not expose them or the development JWT signing key in a deployed environment; supply strong, unique secrets through the deployment platform instead.
+No secret values are stored in the repository. The demo passwords above are for synthetic accounts only.
