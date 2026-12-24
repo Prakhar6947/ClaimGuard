@@ -26,3 +26,18 @@ frontend/tsconfig.tsbuildinfo
 # Generated storage PDFs
 backend/storage/*.pdf
 !backend/storage/.gitkeep
+# Keep safe env templates tracked
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Editor, logs, keys & coverage
+.vscode/
+.idea/
+*.log
+*.pem
+*.key
+*.sqlite
+Thumbs.db
+.coverage
+htmlcov/
